@@ -1,0 +1,6 @@
+{
+  "name": "نفّذ ولا اجبن؟",
+  "description": "لعبة تحديات وعقوبات مضحكة للعيلة والصحاب بالعامية المصرية لموبايل واحد",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

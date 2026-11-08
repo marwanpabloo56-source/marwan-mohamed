@@ -1,0 +1,1609 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>نفّذ ولا اجبن؟ 🐔💥 - لعبة التحديات والعقوبات المضحكة</title>
+  <meta name="description" content="لعبة تحديات وعقوبات مضحكة للعيلة والصحاب بالعامية المصرية لموبايل واحد بيتمرر بين اللاعبين. نفّذ التحدي وخد نقطة أو اجبن وواجه العقاب!" />
+  <meta property="og:title" content="نفّذ ولا اجبن؟ 🐔💥" />
+  <meta property="og:description" content="لعبة تحديات وعقوبات مضحكة للعيلة والصحاب بالعامية المصرية لموبايل واحد" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --bg-dark: #1e1335;
+      --bg-card: #2d1b4e;
+      --orange: #f97316;
+      --orange-hover: #ea580c;
+      --purple: #8b5cf6;
+      --purple-hover: #7c3aed;
+      --green: #10b981;
+      --green-hover: #059669;
+      --red: #ef4444;
+      --yellow: #f59e0b;
+      --text: #ffffff;
+      --text-muted: #cbd5e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Cairo', 'Noto Sans Arabic', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      background: radial-gradient(circle at 50% 20%, #3b1d6e 0%, #170d2b 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 12px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: rgba(36, 20, 64, 0.95);
+      border: 3px solid rgba(255, 255, 255, 0.12);
+      border-radius: 28px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5), 0 0 35px rgba(139, 92, 246, 0.2);
+      padding: 24px 20px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-height: 620px;
+      justify-content: space-between;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Header & Audio Toggle */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .badge-tag {
+      background: linear-gradient(135deg, #f97316, #ef4444);
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(249, 115, 22, 0.35);
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+      transform: scale(1.06);
+    }
+
+    .icon-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Screen Management */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      20% { transform: translateX(-6px) rotate(-3deg); }
+      40% { transform: translateX(6px) rotate(3deg); }
+      60% { transform: translateX(-4px) rotate(-2deg); }
+      80% { transform: translateX(4px) rotate(2deg); }
+    }
+
+    @keyframes bounceIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      60% { transform: scale(1.05); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(239, 68, 68, 0.4); }
+      50% { box-shadow: 0 0 30px rgba(239, 68, 68, 0.8); }
+    }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 18px;
+      padding: 16px 20px;
+      font-size: 19px;
+      font-weight: 800;
+      color: white;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: all 0.18s ease;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #fb923c, #ea580c);
+      box-shadow: 0 6px 20px rgba(234, 88, 12, 0.4);
+    }
+
+    .btn-orange:hover {
+      background: linear-gradient(135deg, #f97316, #c2410c);
+    }
+
+    .btn-purple {
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.4);
+    }
+
+    .btn-purple:hover {
+      background: linear-gradient(135deg, #8b5cf6, #6d28d9);
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #34d399, #059669);
+      box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+    }
+
+    .btn-green:hover {
+      background: linear-gradient(135deg, #10b981, #047857);
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, #f87171, #dc2626);
+      box-shadow: 0 6px 20px rgba(220, 38, 38, 0.4);
+    }
+
+    .btn-red:hover {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.12);
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      color: #e2e8f0;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Screen 1: Start Screen */
+    .hero-title {
+      font-size: 38px;
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(135deg, #fed7aa, #fb923c, #f43f5e);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .hero-subtitle {
+      text-align: center;
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.5;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+
+    .hero-subtitle .highlight {
+      color: #fde047;
+      font-weight: 700;
+    }
+
+    .hero-subtitle .penalty-mention {
+      color: #f87171;
+      font-weight: 800;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .player-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 14px;
+    }
+
+    .player-list::-webkit-scrollbar {
+      width: 6px;
+    }
+    .player-list::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 4px;
+    }
+
+    .player-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 8px 12px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: border 0.2s;
+    }
+
+    .player-row:focus-within {
+      border-color: #8b5cf6;
+      background: rgba(139, 92, 246, 0.15);
+    }
+
+    .player-avatar {
+      font-size: 22px;
+      width: 38px;
+      height: 38px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .player-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .player-input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .btn-remove-player {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-remove-player:hover {
+      background: #ef4444;
+      color: white;
+    }
+
+    .btn-add-player {
+      background: rgba(139, 92, 246, 0.2);
+      border: 2px dashed rgba(139, 92, 246, 0.5);
+      color: #ddd6fe;
+      border-radius: 16px;
+      padding: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-bottom: 16px;
+      transition: all 0.2s;
+    }
+
+    .btn-add-player:hover {
+      background: rgba(139, 92, 246, 0.35);
+      border-color: #8b5cf6;
+      color: white;
+    }
+
+    .round-selector {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.07);
+      padding: 10px 14px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+    }
+
+    .round-pills {
+      display: flex;
+      gap: 6px;
+    }
+
+    .round-pill {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .round-pill.active {
+      background: #f97316;
+      border-color: #f97316;
+      box-shadow: 0 2px 8px rgba(249, 115, 22, 0.4);
+    }
+
+    /* Screen 2: Turn / Pass Phone Screen */
+    .turn-wrapper {
+      text-align: center;
+      margin: auto 0;
+      padding: 20px 0;
+    }
+
+    .turn-round-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.15);
+      color: #fed7aa;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .turn-avatar-big {
+      width: 110px;
+      height: 110px;
+      background: linear-gradient(135deg, #a855f7, #6366f1);
+      border: 4px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 54px;
+      box-shadow: 0 10px 30px rgba(168, 85, 247, 0.4);
+      animation: bounceIn 0.5s ease-out;
+    }
+
+    .turn-label {
+      font-size: 18px;
+      color: #cbd5e1;
+      margin-bottom: 6px;
+    }
+
+    .turn-player-name {
+      font-size: 34px;
+      font-weight: 900;
+      color: #38bdf8;
+      margin-bottom: 12px;
+      text-shadow: 0 2px 10px rgba(56, 189, 248, 0.3);
+    }
+
+    .turn-instruction {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 16px;
+      color: #f1f5f9;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .turn-score-tag {
+      font-size: 15px;
+      color: #fde047;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    /* Screen 3: Challenge Card Screen */
+    .challenge-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 10px 16px;
+      border-radius: 16px;
+      margin-bottom: 18px;
+    }
+
+    .card-box {
+      background: linear-gradient(145deg, #ffffff, #f8fafc);
+      color: #1e1b4b;
+      border-radius: 24px;
+      padding: 30px 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 0 4px #e0e7ff;
+      margin-bottom: 18px;
+      min-height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .card-tag {
+      position: absolute;
+      top: -14px;
+      background: #7c3aed;
+      color: white;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(124, 58, 237, 0.3);
+    }
+
+    .card-text {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #1e1b4b;
+      margin-bottom: 8px;
+    }
+
+    /* Timer section */
+    .timer-container {
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 18px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-display {
+      font-size: 26px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      color: #38bdf8;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timer-display.danger {
+      color: #ef4444;
+      animation: shake 0.4s infinite;
+    }
+
+    .timer-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: white;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .timer-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* Screen 4: Chicken Penalty Screen (عقاب الجبان) */
+    .penalty-screen-wrapper {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: auto 0;
+      animation: shake 0.5s ease-in-out;
+    }
+
+    .penalty-chicken-icon {
+      font-size: 75px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: bounceIn 0.6s ease;
+      filter: drop-shadow(0 10px 15px rgba(239, 68, 68, 0.4));
+    }
+
+    .penalty-title {
+      font-size: 34px;
+      font-weight: 900;
+      color: #ef4444;
+      text-shadow: 0 0 15px rgba(239, 68, 68, 0.6);
+      margin-bottom: 4px;
+    }
+
+    .penalty-player-name {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fde047;
+      margin-bottom: 14px;
+    }
+
+    .penalty-card {
+      background: linear-gradient(135deg, #451a03, #78350f);
+      border: 3px solid #f59e0b;
+      border-radius: 24px;
+      padding: 26px 20px;
+      color: #fef3c7;
+      margin-bottom: 24px;
+      width: 100%;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.25);
+      position: relative;
+    }
+
+    .penalty-card-tag {
+      position: absolute;
+      top: -14px;
+      right: 20px;
+      background: #dc2626;
+      color: white;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(220, 38, 38, 0.4);
+    }
+
+    .penalty-text {
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #ffffff;
+    }
+
+    .penalty-subnote {
+      font-size: 14px;
+      color: #fcd34d;
+      margin-top: 12px;
+      font-weight: 600;
+    }
+
+    /* Screen 5: Results Screen */
+    .winner-box {
+      text-align: center;
+      background: linear-gradient(135deg, rgba(234, 88, 12, 0.3), rgba(124, 58, 237, 0.3));
+      border: 2px solid rgba(251, 146, 60, 0.4);
+      border-radius: 24px;
+      padding: 24px 18px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .trophy-icon {
+      font-size: 54px;
+      margin-bottom: 6px;
+      display: inline-block;
+      animation: bounceIn 0.8s ease;
+    }
+
+    .winner-title {
+      font-size: 16px;
+      color: #fdba74;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .winner-name {
+      font-size: 32px;
+      font-weight: 900;
+      color: #fde047;
+      margin-bottom: 6px;
+    }
+
+    .winner-comment {
+      font-size: 15px;
+      color: #e2e8f0;
+      font-weight: 600;
+      background: rgba(0, 0, 0, 0.25);
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .scoreboard {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 12px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .score-row.first-place {
+      background: rgba(234, 179, 8, 0.18);
+      border-color: rgba(234, 179, 8, 0.4);
+    }
+
+    .score-row.chicken-king {
+      background: rgba(239, 68, 68, 0.15);
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .score-rank {
+      font-size: 18px;
+      font-weight: 800;
+      width: 28px;
+      color: #cbd5e1;
+    }
+
+    .score-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .score-points {
+      font-size: 18px;
+      font-weight: 900;
+      color: #34d399;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+      border-radius: 28px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Top Bar (Always visible) -->
+    <div class="top-bar">
+      <div class="badge-tag">
+        <span>🐔</span>
+        <span>لعبة لمتنا وموبايل واحد</span>
+      </div>
+      <button id="soundToggle" class="icon-btn" title="كتم / تشغيل الصوت" aria-label="الصوت">
+        🔊
+      </button>
+    </div>
+
+    <!-- Screen 1: Start Screen (الإعداد والبداية) -->
+    <div id="screenStart" class="screen active">
+      <div>
+        <h1 class="hero-title">نفّذ ولا اجبن؟ 🐔💥</h1>
+        <p class="hero-subtitle">
+          لعبة التحديات والضحك للعيلة والصحاب!
+          <span class="highlight">نفّذ التحدي واكسب نقطة..</span> أو
+          <span class="penalty-mention">اجبن وواجه عقاب مضحك قدام الكل! 😱</span>
+        </p>
+
+        <div class="section-title">
+          <span>👥 أسماء اللاعبين (من 2 لـ 8):</span>
+          <span id="playerCountTag" style="font-size:13px; color:#cbd5e1;"></span>
+        </div>
+
+        <div id="playerList" class="player-list">
+          <!-- Dynamically populated -->
+        </div>
+
+        <button id="btnAddPlayer" class="btn-add-player">
+          <span>➕</span>
+          <span>ضيف لاعب جديد</span>
+        </button>
+
+        <div class="round-selector">
+          <span style="font-size:15px; font-weight:700;">🎯 عدد اللفات لكل لاعب:</span>
+          <div class="round-pills">
+            <button class="round-pill" data-rounds="2">2</button>
+            <button class="round-pill active" data-rounds="3">3</button>
+            <button class="round-pill" data-rounds="5">5</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btnStartGame" class="btn btn-orange" style="margin-top: 10px;">
+        <span>🚀</span>
+        <span>ابدأ اللعب يا بطل!</span>
+      </button>
+    </div>
+
+    <!-- Screen 2: Turn Announcement (تسليم الموبايل) -->
+    <div id="screenTurn" class="screen">
+      <div class="turn-wrapper">
+        <div id="turnRoundBadge" class="turn-round-badge">اللفة 1 من 3</div>
+        <div id="turnAvatar" class="turn-avatar-big">😎</div>
+        <div class="turn-label">الدور دلوقتي على:</div>
+        <div id="turnPlayerName" class="turn-player-name">أحمد</div>
+        <div id="turnScoreTag" class="turn-score-tag">رصيدك الحالي: 0 نقطة</div>
+
+        <div class="turn-instruction">
+          📱 <strong>مرّر الموبايل لـ <span id="turnTargetName">أحمد</span></strong><br>
+          واقفز في قلب التحدي.. متخليش حد يحرجك! 😈
+        </div>
+      </div>
+
+      <button id="btnDrawCard" class="btn btn-purple">
+        <span>🃏</span>
+        <span>اسحب كارت التحدي</span>
+      </button>
+    </div>
+
+    <!-- Screen 3: Challenge Card (كارت التحدي والعداد) -->
+    <div id="screenChallenge" class="screen">
+      <div class="challenge-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="challengePlayerAvatar" style="font-size:22px;">😎</span>
+          <strong id="challengePlayerName" style="font-size:17px; color:#fed7aa;">أحمد</strong>
+        </div>
+        <div id="challengeRoundBadge" style="font-size:13px; color:#cbd5e1; font-weight:700;">اللفة 1 من 3</div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-tag">🔥 كارت التحدي</div>
+        <div id="challengeText" class="card-text">
+          جارِ تحميل التحدي...
+        </div>
+      </div>
+
+      <!-- Optional 30s Timer -->
+      <div class="timer-container">
+        <div id="timerDisplay" class="timer-display">
+          <span>⏱️</span>
+          <span id="timerSeconds">30</span>
+          <span style="font-size:16px;">ثانية</span>
+        </div>
+        <button id="btnToggleTimer" class="timer-btn">ابدأ العداد</button>
+      </div>
+
+      <div class="action-buttons">
+        <button id="btnSuccess" class="btn btn-green">
+          <span>✅</span>
+          <span>نفّذت التحدي (+1 نقطة)</span>
+        </button>
+        <button id="btnChicken" class="btn btn-red">
+          <span>🐔</span>
+          <span>جبان.. مش هعمله!</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Screen 4: Chicken Penalty (عقاب الجبان) -->
+    <div id="screenPenalty" class="screen">
+      <div class="penalty-screen-wrapper">
+        <div class="penalty-chicken-icon">🐔</div>
+        <h2 class="penalty-title">🐔 يا جبان!</h2>
+        <div id="penaltyPlayerName" class="penalty-player-name">أحمد</div>
+
+        <div class="penalty-card">
+          <div class="penalty-card-tag">⚠️ كارت العقاب الرسمي</div>
+          <div id="penaltyText" class="penalty-text">
+            قلّد صوت فرخة وهي بتبيض 🥚🐔
+          </div>
+          <div class="penalty-subnote">
+            علشان جبنت من التحدي.. لازم تنفّذ العقاب ده حالا قدام الكل ومفيش مهرب! 😂
+          </div>
+        </div>
+      </div>
+
+      <button id="btnPenaltyDone" class="btn btn-orange">
+        <span>اتنفّذ العقاب بسلام ✅</span>
+      </button>
+    </div>
+
+    <!-- Screen 5: Game Over / Results (النتائج) -->
+    <div id="screenResults" class="screen">
+      <div>
+        <div class="winner-box">
+          <div class="trophy-icon">🏆</div>
+          <div class="winner-title">الفائز بلقب بطل التحديات:</div>
+          <div id="winnerName" class="winner-name">أحمد</div>
+          <div id="winnerComment" class="winner-comment">عاش يا وحش، مفيش تحدي قدر عليك! 🔥</div>
+        </div>
+
+        <div class="section-title">
+          <span>📊 الترتيب النهائي للنقاط:</span>
+        </div>
+
+        <div id="scoreboardList" class="scoreboard">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button id="btnPlayAgain" class="btn btn-purple">
+          <span>🔄</span>
+          <span>نلعب تاني (نفس اللاعبين)</span>
+        </button>
+        <button id="btnNewGame" class="btn btn-secondary">
+          <span>👥</span>
+          <span>تغيير اللاعبين</span>
+        </button>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // --- 42 HILARIOUS, CLEAN EGYPTIAN ARABIC CHALLENGES ---
+    const CHALLENGES = [
+      "قلّد صوت حمار وإنت بتشرب مية من الكوباية من غير ما تشرق! 😂",
+      "اتكلم 20 ثانية وإنت ماسك مناخيرك كإنك مذيع نشرة أخبار مستعجل جداً.",
+      "اعمل إعلان تليفزيوني درامي مؤثر ومبكي لشبشب حمام مقطوع.",
+      "امشي زي الروبوت القديم اللي بطاريته بتفضى لحد الباب وارجع مكانك 🤖",
+      "احكي مشهد النهاية لفيلم مشهور بس بصوت طفل عنده 4 سنين وبيعيط 👶",
+      "غنّي 'أنا بحب الفول بالزيت الحار' بنغمة أوبرا إيطالية فخمة ومبالغ فيها 🎶",
+      "قلّد مدرّس لغة عربية بيصحّح ورق امتحان ثانوية عامة وهو على آخره ومتعصّب 📝",
+      "اقف اتكلم مع الحيطة دقيقة كاملة كأنها حماتك وإنت بتشتكيلها بكل احترام 🧱",
+      "مثّل إنك لاعب كورة جاب جول تاريخي في الدقيقة 95 واحتفل بكل جنان وهيستيريا ⚽",
+      "قلّد معلّق رياضي بيتفرج على حلزونة بتعدي الشارع بمنتهى الحماس والعصبية 🐌",
+      "قول 5 أسماء أولاد و5 أسماء بنات بيبدأوا بحرف 'الميم' في 15 ثانية وإنت بتنط على رجل واحدة!",
+      "مثّل إنك شيف تركي في مطعم وبترمي البهارات في الهوا بأسلوب استعراضي خرافي 👨‍🍳",
+      "اتكلم دقيقة كاملة مع الشخص اللي على يمينك بلغة الإشارة الوهمية من غير ولا كلمة!",
+      "اقف في نص الأوضة وقول أقدم نكتة بايخة تعرفها ولازم كل القعدة تضحك غصب عنها 😂",
+      "قلّد سواق ميكروباص بينادي على خط 'رمسيس رمسيس الدائري يا بيه' وهو سايق دركسيون خيالي 🚐",
+      "اعمل نفسك قطة شافت فار ضخم في الصالة وبتستعد للهجوم بخطة استراتيجية 🐱",
+      "قول جملة 'بطتنا بطت بطن بطتكم' 3 مرات متتالية بسرعة صاروخية من غير ما تلعثم 🦆",
+      "مثّل إنك بتطلب أوردر كشري بالتليفون وإنت بتعيط بمرارة وحرقة قلب على الفراق 🍜",
+      "امشي على طراطيف صوابعك كإنك حرامي بيتسلل للمطبخ بالليل يسرق حتة بسبوسة 🤫",
+      "غنّي مطلع مهرجان شعبي بس كأنك بتغنيه في حفلة عيد ميلاد أميرة في ديزني 👑",
+      "قلّد دكتور سنان بيحاول يقنع طفل صغير يفتح بؤه بالتحايل والرشوة 🦷",
+      "مثّل مشهد رعب كامل لوحدك في 20 ثانية من غير ما تطلع أي صوت نهائي 👻",
+      "اتكلم لمدة 30 ثانية كإنك كائن فضائي بيوصف طعم الملوخية لشعبه في كوكب زحل 👽",
+      "اعمل تمارين زومبا حماسية لمدة 20 ثانية وخلي الكل يسقفلك على الإيقاع 💃",
+      "قلّد صوت جرس الباب المبحوح اللي صوته يوجع القلب والودان 🔔",
+      "اعمل مقابلة شغل رسمية مع المخدة كأنها المدير التنفيذي لشركة عملاقة 💼",
+      "اقف قدام كاميرا الموبايل واقنع نفسك إنك أجمل وأذكى كائن اتوجد على الكوكب 😎",
+      "احكي قصة خيالية قصيرة عن ازاي الشراب الفردة التانية بيختفي في الغسالة 🧦",
+      "مثّل إنك كوافير ستات وبتعمل تسريحة شعر مجنونة للهوا للشخص اللي قاعد جنبك 💇",
+      "قول 'أنا فخور بنفسي جداً ومحدش قدي' بـ 3 لغات غريبة أو اخترع لغات من دماغك 🗣️",
+      "قلّد صوت ماكينة الصراف الآلي (ATM) وهي بتعد الفلوس وبعدين بتطرد الكارت 💳",
+      "اعمل مشهد بطيء (Slow Motion) كإنك بتجري تلحق الأتوبيس وهو بيقفل الباب في وشك 🚌",
+      "اتكلم مع جزمة أو شبشب وقدم له اعتذار رسمي على كل المشاوير الصعبة اللي مشيتها بيه 👞",
+      "قلّد صوت طيارة هليكوبتر بتهبط فوق السطوح وإنت بتلف حوالين نفسك 🚁",
+      "قول جملة 'أنا بحب اللعبة دي أوي ومش جبان خالص' وإنت عاضض على لسانك 👅",
+      "مثّل إنك شخص أول مرة في حياته يشوف موبايل تاتش ومبهور بيه وخايف يلمسه 📱",
+      "اعمل إعلان راديو لمنتج وهمي اسمه 'صابونة السعادة اللي بتغسل كل الذنوب والهموم' 🧼",
+      "قلّد مشية عارض أزياء باريسي بس بوقار شديد ولابس كروكس خيالي في رجلك 👠",
+      "احكي قصة حب درامية بين شوكة ومعلقة حصل بينهم خلاف على طبق مكرونة بشاميل 🍴",
+      "اعمل وضعية تمثال الحرية لمدة 20 ثانية من غير ما ترمش عينك ولا تتهز نهائي 🗽",
+      "مثّل إنك حكم ماتش وبتطلّع كارت أحمر لأكتر واحد ساكت في القعدة مع تبرير درامي 🟥",
+      "غنّي أي أغنية حزينة ومأساوية وإنت راسم ابتسامة عريضة جداً على وشك ومثبتها 😁"
+    ];
+
+    // --- 18 HILARIOUS, CLEAN PENALTIES FOR CHICKENS (عقوبات الجبان) ---
+    const PENALTIES = [
+      "قلّد صوت فرخة مفزوعة وهي بتبيض بيضة كبيرة قدام الكل 🥚🐔",
+      "ماتتكلمش لحد دورك الجاي خالص! أي تواصل لازم يكون بالإشارة والتمثيل بس 🤐",
+      "خلّي اللاعب اللي على يمينك يديك لقب مضحك، والكل يناديك بيه لحد آخر اللعبة 👑",
+      "امشي كوكو واكا زي البطة لفة كاملة حوالين القعدة كلها 🦆",
+      "قف في نص الأوضة وقول بصوت عالي: 'أنا جبان ومعترف بجبني والحمد لله!' 📢",
+      "اخدم اللاعب اللي بعدك وقدم له كوباية مية كإنك جرسون في فندق 5 نجوم ☕",
+      "اعمل 5 ضغطات (أو 5 قفزات) وإنت بتصيح صيحة الفراخ في كل عدة 🏋️‍♂️🐔",
+      "خلّي أصغر لاعب في القعدة يفركلك شعرك أو يعملك تسريحة عجيبة 💇‍♂️",
+      "اقعد على الأرض زي التلميذ المعاقب لمدة دقيقة كاملة 🪑",
+      "قلّد مشهد بكاء تراجيدي درامي واطلب السماح والمغفرة من كل اللي قاعدين 😭",
+      "اتكلم بنبرة روبوت بتهنج كل ما حد يوجّهلك أي كلام لحد ما ييجي دورك 🤖",
+      "اقف على رجل واحدة لمدة 20 ثانية وكرر: 'أنا كتكوت صغير مبلول' 🐥",
+      "خلّي اللاعب اللي على شمالك يختارلك إيموجي وش تقلده بوشك 10 ثواني 🤪",
+      "ابتسم ابتسامة هبلة عريضة من غير ما تقفل بؤك لمدة 30 ثانية مهما حد ضحكك 😁",
+      "غنّي 'ذهب الليل طلع الفجر والعصفور صوصو' بصوت بيبي صغير 🎶",
+      "انحني انحناءة ملكية فخمة لكل شخص في القعدة كإنك في قصر ملكي 🎩",
+      "اعمل مساج خفيف لكتاف الشخص اللي جنبك لمدة 20 ثانية كاعتذار عن جبنك 💆",
+      "قول سر تافه ومضحك عن نفسك محدش في القعدة يعرفه عنك خالص 🤫"
+    ];
+
+    const PLAYER_AVATARS = ['🦁', '🐯', '🦊', '🐼', '🐸', '🦄', '🐙', '🐵'];
+    const WINNER_COMMENTS = [
+      "عاش يا بطل! مفيش تحدي قدر يكسرك! 👑🔥",
+      "أسد القعدة ومفيش منافس ليك! 🦁💪",
+      "فنان ومعدّي التحديات بامتياز! 🌟🚀",
+      "ده إنت بايع القضية وجاي تضحك الكل! 😂👏"
+    ];
+
+    // --- GAME STATE ---
+    let players = [];
+    let totalRounds = 3;
+    let currentRound = 1;
+    let currentPlayerIndex = 0;
+    let currentChallengeIndex = -1;
+    let usedChallenges = [];
+    let usedPenalties = [];
+    let isSoundMuted = false;
+    let timerInterval = null;
+    let timerTimeLeft = 30;
+    let timerRunning = false;
+
+    // --- WEB AUDIO API (NO EXTERNAL FILES) ---
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playSound(type) {
+      if (isSoundMuted) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+
+        if (type === 'click') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(600, now);
+          osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.08);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'success') {
+          // Cheerful ascending chime
+          [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + i * 0.09);
+            gain.gain.setValueAtTime(0.22, now + i * 0.09);
+            gain.gain.linearRampToValueAtTime(0.01, now + i * 0.09 + 0.2);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.09);
+            osc.stop(now + i * 0.09 + 0.22);
+          });
+        } else if (type === 'chicken') {
+          // Low-pitch funny buzzer / chicken sound
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc1.type = 'sawtooth';
+          osc2.type = 'square';
+
+          // descending funny pitch
+          osc1.frequency.setValueAtTime(190, now);
+          osc1.frequency.linearRampToValueAtTime(110, now + 0.35);
+          osc1.frequency.linearRampToValueAtTime(75, now + 0.65);
+
+          osc2.frequency.setValueAtTime(195, now);
+          osc2.frequency.linearRampToValueAtTime(115, now + 0.35);
+          osc2.frequency.linearRampToValueAtTime(80, now + 0.65);
+
+          gain.gain.setValueAtTime(0.35, now);
+          gain.gain.linearRampToValueAtTime(0.01, now + 0.68);
+
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc1.stop(now + 0.68);
+          osc2.stop(now + 0.68);
+        } else if (type === 'tick') {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          gain.gain.setValueAtTime(0.12, now);
+          gain.gain.linearRampToValueAtTime(0.001, now + 0.04);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.04);
+        } else if (type === 'alarm') {
+          // Timer finished
+          for (let i = 0; i < 3; i++) {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(987.77, now + i * 0.15);
+            gain.gain.setValueAtTime(0.25, now + i * 0.15);
+            gain.gain.linearRampToValueAtTime(0.01, now + i * 0.15 + 0.12);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.15);
+            osc.stop(now + i * 0.15 + 0.13);
+          }
+        } else if (type === 'victory') {
+          const notes = [440, 554.37, 659.25, 880];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.25, now + idx * 0.12);
+            gain.gain.linearRampToValueAtTime(0.01, now + idx * 0.12 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.4);
+          });
+        }
+      } catch (err) {
+        // Safe fallback if audio fails
+      }
+    }
+
+    function triggerVibrate(pattern) {
+      if (window.navigator && window.navigator.vibrate) {
+        try {
+          window.navigator.vibrate(pattern);
+        } catch (e) {}
+      }
+    }
+
+    // --- DOM REFERENCES ---
+    const soundToggle = document.getElementById('soundToggle');
+    const screenStart = document.getElementById('screenStart');
+    const screenTurn = document.getElementById('screenTurn');
+    const screenChallenge = document.getElementById('screenChallenge');
+    const screenPenalty = document.getElementById('screenPenalty');
+    const screenResults = document.getElementById('screenResults');
+
+    const playerList = document.getElementById('playerList');
+    const btnAddPlayer = document.getElementById('btnAddPlayer');
+    const btnStartGame = document.getElementById('btnStartGame');
+    const playerCountTag = document.getElementById('playerCountTag');
+
+    const turnRoundBadge = document.getElementById('turnRoundBadge');
+    const turnAvatar = document.getElementById('turnAvatar');
+    const turnPlayerName = document.getElementById('turnPlayerName');
+    const turnTargetName = document.getElementById('turnTargetName');
+    const turnScoreTag = document.getElementById('turnScoreTag');
+    const btnDrawCard = document.getElementById('btnDrawCard');
+
+    const challengePlayerAvatar = document.getElementById('challengePlayerAvatar');
+    const challengePlayerName = document.getElementById('challengePlayerName');
+    const challengeRoundBadge = document.getElementById('challengeRoundBadge');
+    const challengeText = document.getElementById('challengeText');
+    const timerDisplay = document.getElementById('timerDisplay');
+    const timerSeconds = document.getElementById('timerSeconds');
+    const btnToggleTimer = document.getElementById('btnToggleTimer');
+    const btnSuccess = document.getElementById('btnSuccess');
+    const btnChicken = document.getElementById('btnChicken');
+
+    const penaltyPlayerName = document.getElementById('penaltyPlayerName');
+    const penaltyText = document.getElementById('penaltyText');
+    const btnPenaltyDone = document.getElementById('btnPenaltyDone');
+
+    const winnerName = document.getElementById('winnerName');
+    const winnerComment = document.getElementById('winnerComment');
+    const scoreboardList = document.getElementById('scoreboardList');
+    const btnPlayAgain = document.getElementById('btnPlayAgain');
+    const btnNewGame = document.getElementById('btnNewGame');
+
+    // --- NAVIGATION ---
+    function showScreen(screen) {
+      [screenStart, screenTurn, screenChallenge, screenPenalty, screenResults].forEach(s => {
+        s.classList.remove('active');
+      });
+      screen.classList.add('active');
+    }
+
+    // --- AUDIO TOGGLE ---
+    const storedMute = localStorage.getItem('nafedz_muted');
+    if (storedMute === 'true') {
+      isSoundMuted = true;
+      soundToggle.textContent = '🔇';
+    } else {
+      isSoundMuted = false;
+      soundToggle.textContent = '🔊';
+    }
+
+    soundToggle.addEventListener('click', () => {
+      isSoundMuted = !isSoundMuted;
+      soundToggle.textContent = isSoundMuted ? '🔇' : '🔊';
+      localStorage.setItem('nafedz_muted', isSoundMuted ? 'true' : 'false');
+      if (!isSoundMuted) {
+        playSound('click');
+      }
+    });
+
+    // --- PLAYER MANAGEMENT & LOCAL STORAGE ---
+    function loadSavedPlayers() {
+      try {
+        const saved = localStorage.getItem('nafedz_players');
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length >= 2) {
+            return parsed.slice(0, 8);
+          }
+        }
+      } catch (e) {}
+      return ['لاعب 1', 'لاعب 2', 'لاعب 3'];
+    }
+
+    function savePlayersToStorage() {
+      const inputs = playerList.querySelectorAll('.player-input');
+      const names = Array.from(inputs).map((inp, idx) => inp.value.trim() || `لاعب ${idx + 1}`);
+      localStorage.setItem('nafedz_players', JSON.stringify(names));
+    }
+
+    function renderPlayerInputs(names) {
+      playerList.innerHTML = '';
+      names.forEach((name, index) => {
+        const avatar = PLAYER_AVATARS[index % PLAYER_AVATARS.length];
+        const row = document.createElement('div');
+        row.className = 'player-row';
+        row.innerHTML = `
+          <div class="player-avatar">${avatar}</div>
+          <input type="text" class="player-input" value="${escapeHtml(name)}" placeholder="اسم اللاعب ${index + 1}" maxlength="18">
+          ${names.length > 2 ? `<button type="button" class="btn-remove-player" title="حذف اللاعب" data-index="${index}">✕</button>` : ''}
+        `;
+        playerList.appendChild(row);
+      });
+
+      // Update button state and count
+      playerCountTag.textContent = `(${names.length} من 8)`;
+      btnAddPlayer.style.display = names.length >= 8 ? 'none' : 'flex';
+
+      // Event listeners for removal
+      playerList.querySelectorAll('.btn-remove-player').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          playSound('click');
+          const idx = parseInt(btn.getAttribute('data-index'), 10);
+          const currentNames = getPlayerNamesFromInputs();
+          if (currentNames.length > 2) {
+            currentNames.splice(idx, 1);
+            renderPlayerInputs(currentNames);
+            savePlayersToStorage();
+          }
+        });
+      });
+
+      // Event listeners for auto-save on input
+      playerList.querySelectorAll('.player-input').forEach(input => {
+        input.addEventListener('input', () => {
+          savePlayersToStorage();
+        });
+      });
+    }
+
+    function getPlayerNamesFromInputs() {
+      const inputs = playerList.querySelectorAll('.player-input');
+      return Array.from(inputs).map((inp, idx) => inp.value.trim() || `لاعب ${idx + 1}`);
+    }
+
+    btnAddPlayer.addEventListener('click', () => {
+      playSound('click');
+      const currentNames = getPlayerNamesFromInputs();
+      if (currentNames.length < 8) {
+        currentNames.push(`لاعب ${currentNames.length + 1}`);
+        renderPlayerInputs(currentNames);
+        savePlayersToStorage();
+        const inputs = playerList.querySelectorAll('.player-input');
+        if (inputs.length > 0) {
+          inputs[inputs.length - 1].focus();
+        }
+      }
+    });
+
+    // Round Selector
+    document.querySelectorAll('.round-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        playSound('click');
+        document.querySelectorAll('.round-pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        totalRounds = parseInt(pill.getAttribute('data-rounds'), 10) || 3;
+      });
+    });
+
+    // --- ESCAPE HTML HELPER ---
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // --- TIMER SYSTEM ---
+    function resetTimer() {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerTimeLeft = 30;
+      timerSeconds.textContent = '30';
+      timerDisplay.classList.remove('danger');
+      btnToggleTimer.textContent = 'ابدأ العداد';
+    }
+
+    btnToggleTimer.addEventListener('click', () => {
+      if (timerRunning) {
+        // Pause timer
+        clearInterval(timerInterval);
+        timerRunning = false;
+        btnToggleTimer.textContent = 'استئناف';
+        playSound('click');
+      } else {
+        // Start or Resume timer
+        timerRunning = true;
+        btnToggleTimer.textContent = 'إيقاف مؤقت';
+        playSound('click');
+
+        timerInterval = setInterval(() => {
+          timerTimeLeft--;
+          timerSeconds.textContent = timerTimeLeft;
+
+          if (timerTimeLeft <= 5 && timerTimeLeft > 0) {
+            timerDisplay.classList.add('danger');
+            playSound('tick');
+            triggerVibrate(60);
+          }
+
+          if (timerTimeLeft <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerTimeLeft = 0;
+            timerSeconds.textContent = '0';
+            btnToggleTimer.textContent = 'انتهى الوقت!';
+            playSound('alarm');
+            triggerVibrate([100, 50, 100, 50, 200]);
+          }
+        }, 1000);
+      }
+    });
+
+    // --- GAME FLOW LOGIC ---
+    function getRandomChallenge() {
+      if (usedChallenges.length >= CHALLENGES.length) {
+        usedChallenges = [];
+      }
+      const available = CHALLENGES.filter((_, i) => !usedChallenges.includes(i));
+      const randomIndex = Math.floor(Math.random() * available.length);
+      const originalIndex = CHALLENGES.indexOf(available[randomIndex]);
+      usedChallenges.push(originalIndex);
+      return available[randomIndex];
+    }
+
+    function getRandomPenalty() {
+      if (usedPenalties.length >= PENALTIES.length) {
+        usedPenalties = [];
+      }
+      const available = PENALTIES.filter((_, i) => !usedPenalties.includes(i));
+      const randomIndex = Math.floor(Math.random() * available.length);
+      const originalIndex = PENALTIES.indexOf(available[randomIndex]);
+      usedPenalties.push(originalIndex);
+      return available[randomIndex];
+    }
+
+    function startTurn() {
+      resetTimer();
+      const player = players[currentPlayerIndex];
+
+      turnRoundBadge.textContent = `اللفة ${currentRound} من ${totalRounds}`;
+      turnAvatar.textContent = player.avatar;
+      turnPlayerName.textContent = player.name;
+      turnTargetName.textContent = player.name;
+      turnScoreTag.textContent = `رصيدك الحالي: ${player.score} نقطة`;
+
+      showScreen(screenTurn);
+    }
+
+    // Step 1: Start Game
+    btnStartGame.addEventListener('click', () => {
+      playSound('click');
+      const names = getPlayerNamesFromInputs();
+      if (names.length < 2) return;
+
+      players = names.map((name, idx) => ({
+        name: name,
+        avatar: PLAYER_AVATARS[idx % PLAYER_AVATARS.length],
+        score: 0
+      }));
+
+      currentRound = 1;
+      currentPlayerIndex = 0;
+      usedChallenges = [];
+      usedPenalties = [];
+
+      startTurn();
+    });
+
+    // Step 2: Draw Card
+    btnDrawCard.addEventListener('click', () => {
+      playSound('click');
+      const player = players[currentPlayerIndex];
+
+      challengePlayerAvatar.textContent = player.avatar;
+      challengePlayerName.textContent = player.name;
+      challengeRoundBadge.textContent = `اللفة ${currentRound} من ${totalRounds}`;
+
+      const card = getRandomChallenge();
+      challengeText.textContent = card;
+
+      resetTimer();
+      showScreen(screenChallenge);
+    });
+
+    // Step 3A: Success (نفذت)
+    btnSuccess.addEventListener('click', () => {
+      playSound('success');
+      triggerVibrate(80);
+      players[currentPlayerIndex].score += 1;
+      advanceToNextPlayer();
+    });
+
+    // Step 3B: Chicken (جبان) -> Opens Penalty Screen!
+    btnChicken.addEventListener('click', () => {
+      // Low sound + vibration as requested
+      playSound('chicken');
+      triggerVibrate([100, 50, 200]);
+
+      resetTimer();
+
+      const player = players[currentPlayerIndex];
+      penaltyPlayerName.textContent = player.name;
+      penaltyText.textContent = getRandomPenalty();
+
+      showScreen(screenPenalty);
+    });
+
+    // Step 4: Penalty Done -> Continue to next player
+    btnPenaltyDone.addEventListener('click', () => {
+      playSound('click');
+      triggerVibrate(60);
+      advanceToNextPlayer();
+    });
+
+    // Advance turn
+    function advanceToNextPlayer() {
+      currentPlayerIndex++;
+      if (currentPlayerIndex >= players.length) {
+        currentPlayerIndex = 0;
+        currentRound++;
+      }
+
+      if (currentRound > totalRounds) {
+        // Game Over! Show results
+        showResultsScreen();
+      } else {
+        startTurn();
+      }
+    }
+
+    // Step 5: Results Screen
+    function showResultsScreen() {
+      playSound('victory');
+      triggerVibrate([100, 50, 100, 50, 300]);
+      startConfetti();
+
+      // Sort by score descending
+      const sorted = [...players].sort((a, b) => b.score - a.score);
+      const topWinner = sorted[0];
+
+      winnerName.textContent = `${topWinner.avatar} ${topWinner.name}`;
+
+      // Pick funny winner comment based on score
+      if (topWinner.score === totalRounds) {
+        winnerComment.textContent = 'أسد التحديات مقفل الدرجات ومفيش هزار! 🦁🔥';
+      } else if (topWinner.score > 0) {
+        const randomComment = WINNER_COMMENTS[Math.floor(Math.random() * WINNER_COMMENTS.length)];
+        winnerComment.textContent = randomComment;
+      } else {
+        winnerComment.textContent = 'فايز بس كلكوا كنتوا فراخ في اللعبة! 🐔😂';
+      }
+
+      // Render scoreboard
+      scoreboardList.innerHTML = '';
+      sorted.forEach((p, idx) => {
+        const isFirst = idx === 0;
+        const isLast = idx === sorted.length - 1 && sorted.length > 2 && p.score < topWinner.score;
+
+        const row = document.createElement('div');
+        row.className = `score-row ${isFirst ? 'first-place' : ''} ${isLast ? 'chicken-king' : ''}`;
+
+        let rankBadge = `#${idx + 1}`;
+        if (idx === 0) rankBadge = '🥇';
+        else if (idx === 1) rankBadge = '🥈';
+        else if (idx === 2) rankBadge = '🥉';
+
+        let tag = '';
+        if (isLast) {
+          tag = '<span style="font-size:12px; background:#ef4444; color:white; padding:2px 8px; border-radius:999px; margin-right:6px;">فرخة القعدة 🐔</span>';
+        }
+
+        row.innerHTML = `
+          <div class="score-rank">${rankBadge}</div>
+          <div class="score-player">
+            <span>${p.avatar}</span>
+            <span>${escapeHtml(p.name)}</span>
+            ${tag}
+          </div>
+          <div class="score-points">${p.score} <span style="font-size:13px; font-weight:600; color:#cbd5e1;">نقاط</span></div>
+        `;
+        scoreboardList.appendChild(row);
+      });
+
+      showScreen(screenResults);
+    }
+
+    // Play again with same players
+    btnPlayAgain.addEventListener('click', () => {
+      playSound('click');
+      stopConfetti();
+      players.forEach(p => p.score = 0);
+      currentRound = 1;
+      currentPlayerIndex = 0;
+      startTurn();
+    });
+
+    // New Game (Change players)
+    btnNewGame.addEventListener('click', () => {
+      playSound('click');
+      stopConfetti();
+      showScreen(screenStart);
+    });
+
+    // --- LIGHTWEIGHT CANVAS CONFETTI (NO EXTERNAL LIBS) ---
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeCanvas() {
+      canvas.width = canvas.parentElement.clientWidth;
+      canvas.height = canvas.parentElement.clientHeight;
+    }
+
+    function createConfetti() {
+      confettiParticles = [];
+      const colors = ['#f97316', '#8b5cf6', '#10b981', '#f59e0b', '#ec4899', '#38bdf8'];
+      for (let i = 0; i < 70; i++) {
+        confettiParticles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          speedY: Math.random() * 3 + 2,
+          speedX: Math.random() * 2 - 1,
+          rotation: Math.random() * 360,
+          rotationSpeed: Math.random() * 8 - 4
+        });
+      }
+    }
+
+    function updateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      confettiParticles.forEach(p => {
+        p.y += p.speedY;
+        p.x += p.speedX;
+        p.rotation += p.rotationSpeed;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        ctx.restore();
+
+        if (p.y > canvas.height) {
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+        }
+      });
+      confettiAnimId = requestAnimationFrame(updateConfetti);
+    }
+
+    function startConfetti() {
+      resizeCanvas();
+      createConfetti();
+      if (!confettiAnimId) {
+        updateConfetti();
+      }
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    window.addEventListener('resize', () => {
+      if (confettiAnimId) {
+        resizeCanvas();
+      }
+    });
+
+    // --- INITIALIZE ON LOAD ---
+    const initialPlayers = loadSavedPlayers();
+    renderPlayerInputs(initialPlayers);
+  </script>
+</body>
+</html>
